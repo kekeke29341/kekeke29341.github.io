@@ -219,6 +219,7 @@
       font-size: 0.85rem; border-top: 1px solid var(--panel-border); margin-top: 24px;
     }
     footer .meta { font-family: "JetBrains Mono", monospace; margin-top: 8px; font-size: 0.78rem; }
+      .project-detail a, .history-item a, .tl-blurb a, .tl-card a { overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
@@ -595,7 +596,7 @@
     <section id="side-projects">
       <div class="sec-head">
         <h2>Personal and small projects</h2>
-        <p>Built alongside or between the work above. Periods follow the repositories' commit history.</p>
+        <p>Built alongside or between the work above. Periods follow the original projects' history.</p>
       </div>
       <div class="timeline">
         <div class="tl-item">
@@ -604,9 +605,9 @@
             <h3>BioSpatial OS (Physical AI)</h3>
             <p class="tl-org">Weekend research project · life-sciences perception / manipulation middleware · simulation only</p>
             <ul>
-              <li>Closed-loop stack: natural-language protocol → RGB-D 6DoF perception → motion → verified pick / place with auto-retry and hash-chained audit logs. In-process Pub/Sub bus (QoS, TF bridge) plus multi-sensor time synchronization and JSONL record / replay.</li>
-              <li>In simulation (no real-robot tests yet): 2,080 randomized PyBullet episodes, all successful; median pose error 1.9 mm XY / 0.2 mm Z; 20/20 on NVIDIA Isaac Sim.</li>
-              <li>Physical AI: imitation-learning benchmark (closed-loop reaching success 18.5% linear → 94.5% MLP on a 2-link arm) and a VLA reference policy over a 16×16 image and 3-token instruction that attends to the instructed-colour patch (closed-loop success 100% including unseen verb×colour pairs, 25% with language-blind training, 100% attention localisation).</li>
+              <li>Closed-loop stack: natural-language protocol → RGB-D perception → motion → verified pick / place with auto-retry and hash-chained audit logs. Detection uses simulator ground-truth instance masks; pose estimation uses known labware dimensions and an upright prior (XY position and yaw; real-camera detector not connected). In-process Pub/Sub bus (durability/history, TF bridge) plus multi-sensor time synchronization and JSONL record / replay.</li>
+              <li>Reference measurements from the original non-public environment (raw logs not in this public repo; not reproducible from the public subset): 2,080 randomized PyBullet episodes all successful (September 2026), a later WP0 re-measurement (n=200) with median XY error 4.54 mm and success 1.000, and a written record of 20/20 on NVIDIA Isaac Sim. The public repo reproduces the synthetic pose, imitation-learning, VLA, Pub/Sub and sync benchmarks.</li>
+              <li>Physical AI: imitation-learning benchmark (10-seed mean closed-loop reaching success 23.9% linear → 93.9% MLP on a 2-link arm; complete-state observation matching the expert) and a VLA reference policy over a 16×16 image and 3-token instruction that attends to the instructed-colour patch. With a scene-disjoint split and 10 seeds: unseen (verb, colour) pairs 99.4% (95% CI 98.7–99.7%), train pairs 99.9%, language-blind training 21.7%, attention localisation 100%, flatten-MLP baseline 21.0%. In this task only the colour token determines the target; verb and noun are distractors.</li>
               <li>Public code: simulation, perception, learning and audit subset at <a href="https://github.com/kekeke29341/biospatial-os" target="_blank" rel="noopener">github.com/kekeke29341/biospatial-os</a> (no real-robot driver or ROS 2 runtime nodes yet).</li>
             </ul>
           </div>
@@ -618,10 +619,10 @@
             <h3>Robot-arm kinematics, IK and trajectory planning (robot_arms)</h3>
             <p class="tl-org">Personal project · reimplementation of a 2016 USB arm control script · verified without hardware</p>
             <ul>
-              <li>Control: the same 12 three-byte commands and ctrl_transfer(0x40, 0x06, 0x100, 0, cmd, 3) as the 2016 script. Hardware (PyUSB), logging and simulated transports share one send(command) interface with send → wait → stop guaranteed.</li>
+              <li>Control: the same 12 three-byte commands and ctrl_transfer(0x40, 0x06, 0x100, 0, cmd, 3) as the 2016 script (in PyUSB the 6th argument is a 3 ms timeout). Hardware (PyUSB), logging and simulated transports share one send(command) interface with pre-validation of all steps, stop-command retries (3 attempts), and required vendor/product IDs.</li>
               <li>Kinematics and planning in NumPy: analytic Jacobian for a 4-joint arm, damped least-squares IK, and joint / Cartesian move planning. The Jacobian is checked against finite differences in tests.</li>
-              <li>In simulation: 80 reachable targets, median position error 0.058 mm, max 0.099 mm, success within 0.1 mm 1.00, 3.0 moves on average, 0.02 s planning time.</li>
-              <li>Public code: <a href="https://github.com/kekeke29341/robot_arms" target="_blank" rel="noopener">github.com/kekeke29341/robot_arms</a> (21 tests; open-loop control, not re-verified on hardware).</li>
+              <li>On the approximate kinematic model: 80 reachable targets, median position error 0.058 mm (identical to the IK residual; the 0.1 mm success threshold equals the IK tolerance, so 1.00 is self-consistency, not real-robot accuracy). With a 5% joint-rate mismatch, median error is 18.98 mm (max 35.28 mm).</li>
+              <li>Public code: <a href="https://github.com/kekeke29341/robot_arms" target="_blank" rel="noopener">github.com/kekeke29341/robot_arms</a> (25 tests; JSONL sessions carry a hash chain; open-loop control, not re-verified on hardware).</li>
             </ul>
           </div>
         </div>
@@ -630,12 +631,12 @@
           <div class="tl-card">
             <div class="tl-meta"><span class="tl-period">2026.12</span></div>
             <h3>Reinforcement learning for arm reaching (DQN / Double DQN)</h3>
-            <p class="tl-org">Personal project · 2017 Chainer research code reorganized in NumPy · 2-link planar arm reaching</p>
+            <p class="tl-org">Personal project · 2016 Chainer research code reorganized in NumPy · 2-link planar arm reaching (not a surgical system)</p>
             <ul>
               <li>Environment: 2-link planar arm (0.45 m / 0.35 m). 9-D state (joint sin/cos, target, end-effector position, remaining distance), 5 discrete actions (shoulder ±, elbow ±, hold; ±0.15 rad each), 30 steps max, success within 5 cm. Reward: distance reduction × 10 − 0.01, +5 on success.</li>
               <li>Learning: Q network with two 64-unit ReLU hidden layers, Huber loss, Adam, replay buffer 5,000, target network every 100 gradient steps, ε-greedy 1.0 → 0.05. Hand-written backprop checked against numerical gradients; trained models saved to / loaded from JSON.</li>
-              <li>Results (3 seeds, 100 evaluation episodes each): success rate random 0.200 ± 0.036, greedy 1-step lookahead 0.820 ± 0.014, DQN 0.783 ± 0.046, Double DQN 0.767 ± 0.026. One seed trains in 2.8–3.2 s on CPU.</li>
-              <li>Public code: <a href="https://github.com/kekeke29341/DQN_surgery_operation" target="_blank" rel="noopener">github.com/kekeke29341/DQN_surgery_operation</a> (14 tests; the 2017 camera-input 3D-arm research code is kept in legacy_2017/).</li>
+              <li>Results (3 seeds, 100 evaluation episodes each): success rate random 0.200 ± 0.036, greedy 1-step lookahead 0.820 ± 0.014 (model-based with true dynamics), DQN 0.783 ± 0.046, Double DQN 0.767 ± 0.026 (± is population std; the DQN–greedy gap of 0.037 is within the seed std of 0.046). Training takes a few seconds on CPU per seed.</li>
+              <li>Public code: <a href="https://github.com/kekeke29341/DQN_surgery_operation" target="_blank" rel="noopener">github.com/kekeke29341/DQN_surgery_operation</a> (14 tests; the 2016 camera-input 3D-arm research code is kept in legacy_2016/).</li>
             </ul>
           </div>
         </div>

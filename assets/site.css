@@ -529,3 +529,5 @@ footer .meta {
 }
 .soon-panel h2 { margin: 0 0 10px; font-size: 1.5rem; }
 .soon-panel p { margin: 0; color: var(--text-dim); }
+
+.project-detail a, .history-item a { overflow-wrap: anywhere; }

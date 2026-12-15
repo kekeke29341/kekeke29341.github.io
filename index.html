@@ -539,6 +539,7 @@
       font-size: 0.78rem;
     }
 
+      .project-detail a, .history-item a, .tl-blurb a { overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
@@ -749,7 +750,7 @@
             <div class="project-detail">
               <ul>
                 <li>帳票判定ゲート、VLM 様式ルーター、他システムから呼べるサービスAPI、再現可能な評価基盤を設計・実装。</li>
-                <li>変更を7本のPRに分けて段階的にマージ。機能フラグで有効・無効を切り替えられる形で本番コードに反映。</li>
+                <li>変更を7本のPRに分けてマージ。機能フラグで有効・無効を切り替えられる形で本番コードに反映。</li>
                 <li>フィールド名の文字照合で様式が決まるページは文字で確定し、判断がつかない場合のみ VLM に回す構成で、人手での様式指定を不要にした。</li>
                 <li>帳票ページ検出率（再現率）97.9%。前段フィルタにより、クラウド判定の呼び出しを約8割、費用を約1/5に削減できることを検証。</li>
               </ul>
@@ -853,7 +854,7 @@
                 <span class="tl-period">2017.11 – 現在</span>
               </div>
               <h3>AI受託開発の一人法人（代表取締役）</h3>
-              <p class="tl-org">資本金100万円 · 従業員は代表者のみ · 主な受託案件の従事期間 2021.04 – 2024.05</p>
+              <p class="tl-org">資本金100万円 · 従業員は代表者のみ · 主な案件の従事期間 2021.04 – 2024.05</p>
               <p class="tl-blurb">機械学習・生成AIの受託開発と技術支援。下の3件が当該期間の主な案件。</p>
               <span class="expand-hint"><span class="hint-closed">詳しく見る</span><span class="hint-open">閉じる</span></span>
             </summary>
@@ -877,7 +878,7 @@
                 <span class="tl-period">2023.01 – 2024.05</span>
               </div>
               <h3>医療機関向けローカルLLM</h3>
-              <p class="tl-org">受託案件 · ヘルスケア企業（医療機関向け） · 本人1名＋外部協力</p>
+              <p class="tl-org">ヘルスケア企業（医療機関向け） · 本人1名＋外部協力</p>
               <p class="tl-blurb">機密性の高い医療環境で使えるローカルLLMと、医療文書の要約・質問応答機能を設計・開発。</p>
               <span class="expand-hint"><span class="hint-closed">詳しく見る</span><span class="hint-open">閉じる</span></span>
             </summary>
@@ -905,7 +906,7 @@
                 <span class="tl-period">2022.01 – 2023.12</span>
               </div>
               <h3>パーソナライズドマーケティング基盤</h3>
-              <p class="tl-org">受託案件 · 企業マーケティング向け · 本人1名＋外部協力</p>
+              <p class="tl-org">企業マーケティング向け · 本人1名＋外部協力</p>
               <p class="tl-blurb">消費者行動分析、パーソナライズ広告配信、効果測定ダッシュボードを開発。</p>
               <span class="expand-hint"><span class="hint-closed">詳しく見る</span><span class="hint-open">閉じる</span></span>
             </summary>
@@ -931,7 +932,7 @@
                 <span class="tl-period">2021.04 – 2021.12</span>
               </div>
               <h3>法律文書検索・要約システム</h3>
-              <p class="tl-org">受託案件 · 法務・コンプライアンス向け · 本人1名＋外部協力</p>
+              <p class="tl-org">法務・コンプライアンス向け · 本人1名＋外部協力</p>
               <p class="tl-blurb">法律文書の検索・要約と、類似判例検索の仕組みを開発。</p>
               <span class="expand-hint"><span class="hint-closed">詳しく見る</span><span class="hint-open">閉じる</span></span>
             </summary>
@@ -958,7 +959,7 @@
               </div>
               <h3>株式会社NAM（代表取締役）</h3>
               <p class="tl-org">医療AI領域で設立 · 現在は事業活動を休止中</p>
-              <p class="tl-blurb">LINE 上の AI 問診ボット「ドクターQ」の公開、NAMコインによる資金調達（ICO）、提携・海外展開など、医療AI事業の立ち上げを推進。</p>
+              <p class="tl-blurb">LINE 上の AI 問診ボット「ドクターQ」の公開、NAMコインによる資金調達（ICO）、提携と海外展開を実施し、医療AI事業の立ち上げを担当。</p>
               <span class="expand-hint"><span class="hint-closed">詳しく見る</span><span class="hint-open">閉じる</span></span>
             </summary>
             <div class="project-detail">
@@ -1105,7 +1106,7 @@
     <section id="side-projects">
       <div class="sec-head">
         <h2>個人開発・小規模案件</h2>
-        <p>業務と並行して、またはその合間に取り組んだ開発です。期間はリポジトリのコミット履歴に基づきます。</p>
+        <p>業務と並行して、またはその合間に取り組んだ開発です。期間は元のプロジェクトの履歴に基づきます。</p>
       </div>
       <div class="timeline">
         <div class="tl-item">
@@ -1117,15 +1118,15 @@
               </div>
               <h3>BioSpatial OS（Physical AI）</h3>
               <p class="tl-org">個人研究（週末） · ライフサイエンス向けミドルウェア · シミュレーションでの検証</p>
-              <p class="tl-blurb">自然言語で書いたプロトコルと RGB-D カメラから、事前教示なしでラボウェアの 6DoF 姿勢を認識し、把持→搬送→配置→検証→自動リトライを閉ループで実行するミドルウェアを、構想からシミュレーション上の検証まで推進（実機検証は未実施）。</p>
+              <p class="tl-blurb">自然言語で書いたプロトコルと RGB-D カメラから、ラボウェアの位置（XY）と向き（yaw）を推定し、把持→搬送→配置→検証→自動リトライを閉ループで実行するミドルウェアを、構想からシミュレーション上の検証まで推進（実機検証は未実施。検出はシミュレータの正解マスク、姿勢は既知の器具寸法と直立の前提を使用）。</p>
               <span class="expand-hint"><span class="hint-closed">詳しく見る</span><span class="hint-open">閉じる</span></span>
             </summary>
             <div class="project-detail">
               <ul>
-                <li><strong>構成：</strong>自然言語→タスクグラフ、RGB-D 知覚（検出・深度補完・点群・6DoF 姿勢推定）、動作計画、把持／配置の閉ループ検証、ハッシュチェーン方式の監査ログ。インプロセスの Pub/Sub バス（QoS・TF ブリッジ）と複数センサーの時刻同期・JSONL 収録／再生を実装。</li>
+                <li><strong>構成：</strong>自然言語→タスクグラフ、RGB-D 知覚（シミュレータの正解マスクによる検出・深度補完・点群・既知寸法と直立前提による姿勢推定）、動作計画、把持／配置の閉ループ検証、ハッシュチェーン方式の監査ログ。インプロセスの Pub/Sub バス（TF ブリッジ・durability/history）と複数センサーの時刻同期・JSONL 収録／再生を実装。</li>
                 <li><strong>検証：</strong>ランダム化したレイアウトとセンサノイズ条件でのアブレーション評価。計測→原因特定→修正→回帰ベンチマークのサイクルで改善。</li>
-                <li><strong>結果（シミュレーション上）：</strong>PyBullet でランダム化した 2,080 エピソードを全件成功。姿勢推定誤差の中央値 1.9 mm（XY）／0.2 mm（Z）、配置オフセットの中央値 7.8 mm。Isaac Sim でも 20/20 成功。</li>
-                <li><strong>フィジカルAI：</strong>模倣学習の比較ベンチ（2 リンク到達で閉ループ成功率 線形 18.5% → MLP 94.5%）と、16×16 画像・3 トークン指示から注意で指示色のパッチを選ぶ VLA 参照実装（未見の動詞×色ペアを含む閉ループ成功率 100%、言語なし学習 25%、注意位置一致 100%）。</li>
+                <li><strong>結果（元の非公開環境での参考値。生ログは公開版にない）：</strong>PyBullet でランダム化した 2,080 エピソードを全件成功（2026-09 の記録）。直近の WP0 再測（n=200）は位置誤差中央値 4.54 mm・成功率 1.000。Isaac Sim の 20/20 は文書記録のみ。公開版で再現できるのは合成ベンチマーク（姿勢推定・模倣学習・VLA・Pub/Sub・同期）です。</li>
+                <li><strong>フィジカルAI：</strong>模倣学習の比較ベンチ（2 リンク到達・10 シード平均で閉ループ成功率 線形 23.9% → MLP 93.9%。生徒は専門家と同じ完全状態を見る）と、16×16 画像・3 トークン指示から注意で指示色のパッチを選ぶ VLA 参照実装（シーン分離・10 シードで未見の動詞×色ペア 99.4%［95% CI 98.7〜99.7%］、注意位置一致 100%、言語なし学習 21.7%、平坦化 MLP 21.0%）。このタスクでは正解は色トークンだけで決まり、動詞・名詞は distractor。</li>
                 <li><strong>継続学習：</strong>検証済みの把持データを知覚モデルの改善に還流する仕組みと、データ利用ライセンスの確認手順を整理。</li>
                 <li><strong>公開コード：</strong>シミュレーション・知覚・学習・監査の公開版を <a href="https://github.com/kekeke29341/biospatial-os" target="_blank" rel="noopener">github.com/kekeke29341/biospatial-os</a> に置いています（実機ドライバと ROS 2 実行ノードは未実装）。</li>
               </ul>
@@ -1156,10 +1157,10 @@
             </summary>
             <div class="project-detail">
               <ul>
-                <li><strong>制御：</strong>元スクリプトと同じ 12 個の 3 バイトコマンドと ctrl_transfer(0x40, 0x06, 0x100, 0, cmd, 3)。実機（PyUSB）・記録・シミュレータを同じ send(command) で扱い、送信→待機→停止を保証。</li>
+                <li><strong>制御：</strong>元スクリプトと同じ 12 個の 3 バイトコマンドと ctrl_transfer(0x40, 0x06, 0x100, 0, cmd, 3)（PyUSB では第 6 引数はタイムアウト 3 ms）。実機（PyUSB）・記録・シミュレータを同じ send(command) で扱い、全ステップの事前検証と停止コマンドの再試行（3 回）を実装。vendor ID と product ID は必須。</li>
                 <li><strong>運動学と計画：</strong>4 関節の順運動学、解析ヤコビアン、減衰最小二乗法の IK、関節移動と手先位置移動の計画を NumPy で実装。ヤコビアンはテストで数値微分と照合。</li>
-                <li><strong>検証（シミュレーション上）：</strong>到達可能な 80 目標でホーム姿勢から IK・計画・実行を実施。位置誤差の中央値 0.058 mm、最大 0.099 mm、0.1 mm 以内の成功率 1.00、平均 3.0 ステップ、計算時間 0.02 秒。</li>
-                <li><strong>公開コード：</strong><a href="https://github.com/kekeke29341/robot_arms" target="_blank" rel="noopener">github.com/kekeke29341/robot_arms</a>（テスト 21 件。制御はオープンループで、実機での再検証は未実施）。</li>
+                <li><strong>検証（近似運動学モデル上）：</strong>到達可能な 80 目標で IK・計画・シミュレータ実行を実施。位置誤差の中央値 0.058 mm（IK 残差と同一、合格ライン 0.1 mm は IK 許容値と同じ自己整合。実機精度ではない）。速度を 5% ずらすと誤差中央値 18.98 mm・最大 35.28 mm。</li>
+                <li><strong>公開コード：</strong><a href="https://github.com/kekeke29341/robot_arms" target="_blank" rel="noopener">github.com/kekeke29341/robot_arms</a>（テスト 25 件。セッションはハッシュチェーン付き JSONL で整合性を検証。制御はオープンループで、実機での再検証は未実施）。</li>
               </ul>
               <div class="result-chips">
                 <span class="rc">Python</span>
@@ -1179,7 +1180,7 @@
                 <span class="tl-period">2026.12</span>
               </div>
               <h3>アーム操作の強化学習（DQN / Double DQN）</h3>
-              <p class="tl-org">個人開発 · 2017 年の Chainer 実装を NumPy で整理 · 2 リンク平面アームの到達タスク</p>
+              <p class="tl-org">個人開発 · 2016 年の Chainer 実装を NumPy で整理 · 2 リンク平面アームの到達タスク（手術支援ではない）</p>
               <p class="tl-blurb">離散的な関節アクションで 2 リンクアームを目標位置へ到達させるタスクを、Deep Q-Network と Double DQN で学習する参照実装を NumPy で構築し、ランダムと 1 ステップ先読みの貪欲方策と比較。</p>
               <span class="expand-hint"><span class="hint-closed">詳しく見る</span><span class="hint-open">閉じる</span></span>
             </summary>
@@ -1187,8 +1188,8 @@
               <ul>
                 <li><strong>環境：</strong>長さ 0.45 m / 0.35 m の 2 リンク平面アーム。状態 9 次元（関節角の sin/cos、目標位置、手先位置、残り距離）、行動 5 個（肩 ±・肘 ±・待機、各 ±0.15 rad）、最大 30 ステップ、5 cm 以内で成功。報酬は距離減少 × 10 − 0.01、成功で +5。</li>
                 <li><strong>学習：</strong>隠れ層 (64, 64) ReLU の Q ネットワーク、Huber 損失、Adam、経験再生 5,000、ターゲットネットワーク（100 勾配ステップごと）、ε-greedy 1.0 → 0.05。逆伝播は手書きで数値勾配と照合し、学習済みモデルを JSON に保存・読み込み。</li>
-                <li><strong>結果（3 シード、各 100 エピソード評価）：</strong>成功率はランダム 0.200 ± 0.036、貪欲 0.820 ± 0.014、DQN 0.783 ± 0.046、Double DQN 0.767 ± 0.026。1 シードの学習は 2.8〜3.2 秒（CPU）。</li>
-                <li><strong>公開コード：</strong><a href="https://github.com/kekeke29341/DQN_surgery_operation" target="_blank" rel="noopener">github.com/kekeke29341/DQN_surgery_operation</a>（テスト 14 件。2017 年のカメラ入力・3 次元アームの研究コードは legacy_2017/ に収録）。</li>
+                <li><strong>結果（3 シード、各 100 エピソード評価）：</strong>成功率はランダム 0.200 ± 0.036、貪欲 0.820 ± 0.014、DQN 0.783 ± 0.046、Double DQN 0.767 ± 0.026（± は母標準偏差）。貪欲は真のダイナミクスを使うモデルベースの 1 ステップ先読みで、DQN との差 0.037 はシードばらつき（σ 0.046）内。学習時間は CPU で数秒。</li>
+                <li><strong>公開コード：</strong><a href="https://github.com/kekeke29341/DQN_surgery_operation" target="_blank" rel="noopener">github.com/kekeke29341/DQN_surgery_operation</a>（テスト 14 件。2016 年のカメラ入力・3 次元アームの研究コードは legacy_2016/ に収録）。</li>
               </ul>
               <div class="result-chips">
                 <span class="rc">強化学習</span>
