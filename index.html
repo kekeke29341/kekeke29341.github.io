@@ -1122,18 +1122,80 @@
             </summary>
             <div class="project-detail">
               <ul>
-                <li><strong>構成：</strong>自然言語→タスクグラフ、RGB-D 知覚（検出・深度補完・点群・6DoF 姿勢推定）、動作計画、把持／配置の閉ループ検証、ハッシュチェーン方式の監査ログ。</li>
+                <li><strong>構成：</strong>自然言語→タスクグラフ、RGB-D 知覚（検出・深度補完・点群・6DoF 姿勢推定）、動作計画、把持／配置の閉ループ検証、ハッシュチェーン方式の監査ログ。インプロセスの Pub/Sub バス（QoS・TF ブリッジ）と複数センサーの時刻同期・JSONL 収録／再生を実装。</li>
                 <li><strong>検証：</strong>ランダム化したレイアウトとセンサノイズ条件でのアブレーション評価。計測→原因特定→修正→回帰ベンチマークのサイクルで改善。</li>
                 <li><strong>結果（シミュレーション上）：</strong>PyBullet でランダム化した 2,080 エピソードを全件成功。姿勢推定誤差の中央値 1.9 mm（XY）／0.2 mm（Z）、配置オフセットの中央値 7.8 mm。Isaac Sim でも 20/20 成功。</li>
+                <li><strong>フィジカルAI：</strong>模倣学習の比較ベンチ（2 リンク到達で閉ループ成功率 線形 18.5% → MLP 94.5%）と、16×16 画像・3 トークン指示から注意で指示色のパッチを選ぶ VLA 参照実装（未見の動詞×色ペアを含む閉ループ成功率 100%、言語なし学習 25%、注意位置一致 100%）。</li>
                 <li><strong>継続学習：</strong>検証済みの把持データを知覚モデルの改善に還流する仕組みと、データ利用ライセンスの確認手順を整理。</li>
                 <li><strong>公開コード：</strong>シミュレーション・知覚・学習・監査の公開版を <a href="https://github.com/kekeke29341/biospatial-os" target="_blank" rel="noopener">github.com/kekeke29341/biospatial-os</a> に置いています（実機ドライバと ROS 2 実行ノードは未実装）。</li>
               </ul>
               <div class="result-chips">
                 <span class="rc">Physical AI</span>
+                <span class="rc">VLA</span>
+                <span class="rc">模倣学習</span>
+                <span class="rc">Pub/Sub</span>
                 <span class="rc">PyBullet</span>
                 <span class="rc">Isaac Sim</span>
                 <span class="rc">RGB-D / 6DoF</span>
                 <span class="rc">閉ループ検証</span>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="tl-item">
+          <details class="tl-card">
+            <summary>
+              <div class="tl-meta">
+                <span class="tl-period">2026.12</span>
+              </div>
+              <h3>ロボットアームの運動学・IK・軌道計画（robot_arms）</h3>
+              <p class="tl-org">個人開発 · 2016 年の USB アーム制御スクリプトを再実装 · ハードウェアなしで検証</p>
+              <p class="tl-blurb">USB 接続の小型ロボットアームに 3 バイトの制御コマンドを送る 2016 年のスクリプトを、トランスポート差し替え・近似運動学・逆運動学・軌道計画・セッション再生・CLI まで整理し、シミュレータで検証。</p>
+              <span class="expand-hint"><span class="hint-closed">詳しく見る</span><span class="hint-open">閉じる</span></span>
+            </summary>
+            <div class="project-detail">
+              <ul>
+                <li><strong>制御：</strong>元スクリプトと同じ 12 個の 3 バイトコマンドと ctrl_transfer(0x40, 0x06, 0x100, 0, cmd, 3)。実機（PyUSB）・記録・シミュレータを同じ send(command) で扱い、送信→待機→停止を保証。</li>
+                <li><strong>運動学と計画：</strong>4 関節の順運動学、解析ヤコビアン、減衰最小二乗法の IK、関節移動と手先位置移動の計画を NumPy で実装。ヤコビアンはテストで数値微分と照合。</li>
+                <li><strong>検証（シミュレーション上）：</strong>到達可能な 80 目標でホーム姿勢から IK・計画・実行を実施。位置誤差の中央値 0.058 mm、最大 0.099 mm、0.1 mm 以内の成功率 1.00、平均 3.0 ステップ、計算時間 0.02 秒。</li>
+                <li><strong>公開コード：</strong><a href="https://github.com/kekeke29341/robot_arms" target="_blank" rel="noopener">github.com/kekeke29341/robot_arms</a>（テスト 21 件。制御はオープンループで、実機での再検証は未実施）。</li>
+              </ul>
+              <div class="result-chips">
+                <span class="rc">Python</span>
+                <span class="rc">ロボット制御</span>
+                <span class="rc">運動学 / IK</span>
+                <span class="rc">軌道計画</span>
+                <span class="rc">USB / PyUSB</span>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="tl-item">
+          <details class="tl-card">
+            <summary>
+              <div class="tl-meta">
+                <span class="tl-period">2026.12</span>
+              </div>
+              <h3>アーム操作の強化学習（DQN / Double DQN）</h3>
+              <p class="tl-org">個人開発 · 2017 年の Chainer 実装を NumPy で整理 · 2 リンク平面アームの到達タスク</p>
+              <p class="tl-blurb">離散的な関節アクションで 2 リンクアームを目標位置へ到達させるタスクを、Deep Q-Network と Double DQN で学習する参照実装を NumPy で構築し、ランダムと 1 ステップ先読みの貪欲方策と比較。</p>
+              <span class="expand-hint"><span class="hint-closed">詳しく見る</span><span class="hint-open">閉じる</span></span>
+            </summary>
+            <div class="project-detail">
+              <ul>
+                <li><strong>環境：</strong>長さ 0.45 m / 0.35 m の 2 リンク平面アーム。状態 9 次元（関節角の sin/cos、目標位置、手先位置、残り距離）、行動 5 個（肩 ±・肘 ±・待機、各 ±0.15 rad）、最大 30 ステップ、5 cm 以内で成功。報酬は距離減少 × 10 − 0.01、成功で +5。</li>
+                <li><strong>学習：</strong>隠れ層 (64, 64) ReLU の Q ネットワーク、Huber 損失、Adam、経験再生 5,000、ターゲットネットワーク（100 勾配ステップごと）、ε-greedy 1.0 → 0.05。逆伝播は手書きで数値勾配と照合し、学習済みモデルを JSON に保存・読み込み。</li>
+                <li><strong>結果（3 シード、各 100 エピソード評価）：</strong>成功率はランダム 0.200 ± 0.036、貪欲 0.820 ± 0.014、DQN 0.783 ± 0.046、Double DQN 0.767 ± 0.026。1 シードの学習は 2.8〜3.2 秒（CPU）。</li>
+                <li><strong>公開コード：</strong><a href="https://github.com/kekeke29341/DQN_surgery_operation" target="_blank" rel="noopener">github.com/kekeke29341/DQN_surgery_operation</a>（テスト 14 件。2017 年のカメラ入力・3 次元アームの研究コードは legacy_2017/ に収録）。</li>
+              </ul>
+              <div class="result-chips">
+                <span class="rc">強化学習</span>
+                <span class="rc">DQN</span>
+                <span class="rc">Double DQN</span>
+                <span class="rc">NumPy</span>
+                <span class="rc">Python</span>
               </div>
             </div>
           </details>
@@ -1354,7 +1416,7 @@
 
   <footer>
     <div>© 2026 中野哲平 — Teppei Nakano</div>
-    <div class="meta">Last updated: 2026-11-12</div>
+    <div class="meta">Last updated: 2026-12-15</div>
   </footer>
 
   <script src="assets/nav.js"></script>

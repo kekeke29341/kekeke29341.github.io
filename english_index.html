@@ -604,9 +604,38 @@
             <h3>BioSpatial OS (Physical AI)</h3>
             <p class="tl-org">Weekend research project · life-sciences perception / manipulation middleware · simulation only</p>
             <ul>
-              <li>Closed-loop stack: natural-language protocol → RGB-D 6DoF perception → motion → verified pick / place with auto-retry and hash-chained audit logs.</li>
+              <li>Closed-loop stack: natural-language protocol → RGB-D 6DoF perception → motion → verified pick / place with auto-retry and hash-chained audit logs. In-process Pub/Sub bus (QoS, TF bridge) plus multi-sensor time synchronization and JSONL record / replay.</li>
               <li>In simulation (no real-robot tests yet): 2,080 randomized PyBullet episodes, all successful; median pose error 1.9 mm XY / 0.2 mm Z; 20/20 on NVIDIA Isaac Sim.</li>
+              <li>Physical AI: imitation-learning benchmark (closed-loop reaching success 18.5% linear → 94.5% MLP on a 2-link arm) and a VLA reference policy over a 16×16 image and 3-token instruction that attends to the instructed-colour patch (closed-loop success 100% including unseen verb×colour pairs, 25% with language-blind training, 100% attention localisation).</li>
               <li>Public code: simulation, perception, learning and audit subset at <a href="https://github.com/kekeke29341/biospatial-os" target="_blank" rel="noopener">github.com/kekeke29341/biospatial-os</a> (no real-robot driver or ROS 2 runtime nodes yet).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-card">
+            <div class="tl-meta"><span class="tl-period">2026.12</span></div>
+            <h3>Robot-arm kinematics, IK and trajectory planning (robot_arms)</h3>
+            <p class="tl-org">Personal project · reimplementation of a 2016 USB arm control script · verified without hardware</p>
+            <ul>
+              <li>Control: the same 12 three-byte commands and ctrl_transfer(0x40, 0x06, 0x100, 0, cmd, 3) as the 2016 script. Hardware (PyUSB), logging and simulated transports share one send(command) interface with send → wait → stop guaranteed.</li>
+              <li>Kinematics and planning in NumPy: analytic Jacobian for a 4-joint arm, damped least-squares IK, and joint / Cartesian move planning. The Jacobian is checked against finite differences in tests.</li>
+              <li>In simulation: 80 reachable targets, median position error 0.058 mm, max 0.099 mm, success within 0.1 mm 1.00, 3.0 moves on average, 0.02 s planning time.</li>
+              <li>Public code: <a href="https://github.com/kekeke29341/robot_arms" target="_blank" rel="noopener">github.com/kekeke29341/robot_arms</a> (21 tests; open-loop control, not re-verified on hardware).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-card">
+            <div class="tl-meta"><span class="tl-period">2026.12</span></div>
+            <h3>Reinforcement learning for arm reaching (DQN / Double DQN)</h3>
+            <p class="tl-org">Personal project · 2017 Chainer research code reorganized in NumPy · 2-link planar arm reaching</p>
+            <ul>
+              <li>Environment: 2-link planar arm (0.45 m / 0.35 m). 9-D state (joint sin/cos, target, end-effector position, remaining distance), 5 discrete actions (shoulder ±, elbow ±, hold; ±0.15 rad each), 30 steps max, success within 5 cm. Reward: distance reduction × 10 − 0.01, +5 on success.</li>
+              <li>Learning: Q network with two 64-unit ReLU hidden layers, Huber loss, Adam, replay buffer 5,000, target network every 100 gradient steps, ε-greedy 1.0 → 0.05. Hand-written backprop checked against numerical gradients; trained models saved to / loaded from JSON.</li>
+              <li>Results (3 seeds, 100 evaluation episodes each): success rate random 0.200 ± 0.036, greedy 1-step lookahead 0.820 ± 0.014, DQN 0.783 ± 0.046, Double DQN 0.767 ± 0.026. One seed trains in 2.8–3.2 s on CPU.</li>
+              <li>Public code: <a href="https://github.com/kekeke29341/DQN_surgery_operation" target="_blank" rel="noopener">github.com/kekeke29341/DQN_surgery_operation</a> (14 tests; the 2017 camera-input 3D-arm research code is kept in legacy_2017/).</li>
             </ul>
           </div>
         </div>
@@ -743,7 +772,7 @@
 
   <footer>
     <div>© 2026 Teppei Nakano · 中野哲平</div>
-    <div class="meta">Last updated: 2026-11-12</div>
+    <div class="meta">Last updated: 2026-12-15</div>
   </footer>
   <script src="assets/nav.js"></script>
 </body>
