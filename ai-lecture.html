@@ -9,6 +9,26 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
+  <style>
+    .aud-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:32px}
+    @media(max-width:640px){.aud-grid{grid-template-columns:1fr}}
+    .aud{background:var(--panel);border:1px solid var(--panel-border);border-radius:var(--radius);padding:18px;border-top:4px solid var(--c,var(--accent))}
+    .aud .ic{font-size:1.8rem;line-height:1}
+    .aud h3{margin:8px 0 6px;font-size:1.05rem;font-weight:800}
+    .aud p{margin:0 0 10px;font-size:.9rem;color:var(--text-dim)}
+    .aud ul{margin:0;padding-left:1.1em;font-size:.85rem;color:var(--text-dim)}
+    .flow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+    .flow .st{flex:1 1 150px;background:var(--panel);border:1px solid var(--panel-border);border-radius:var(--radius);padding:14px;text-align:center;position:relative}
+    .flow .st .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-weight:800}
+    .flow .st strong{display:block;margin:8px 0 4px}
+    .flow .st span{font-size:.82rem;color:var(--text-dim)}
+    .survey-box{background:var(--bg-soft);border:1px solid var(--panel-border);border-radius:var(--radius);padding:16px;margin-bottom:32px}
+    .survey-box .row{display:flex;gap:10px;align-items:center;margin:8px 0;font-size:.88rem}
+    .survey-box .lab{flex:0 0 9em;color:var(--text-dim)}
+    .survey-box .bar{flex:1;height:10px;border-radius:6px;background:#dbe3f0;overflow:hidden}
+    .survey-box .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+    .survey-box small{color:var(--text-faint)}
+  </style>
 </head>
 <body>
   <div class="bg-fx"></div>
@@ -31,8 +51,8 @@
     <header class="services-hero">
       <h1>AI講義</h1>
       <p class="lede">
-        業務委託で、現場のエンジニア・運用メンバー向けに、生成AIの使い方と業務への当てはめを実演中心で講義します。
-        社内研修の案件を募集しています。座学だけで終わらせず、「自分の仕事に使えるか」まで一緒に見ます。
+        医療、法律、エンジニア、経営幹部など、さまざまな業種・職種で生成AI研修を担当してきました。
+        業務委託で、現場の使い方と業務への当てはめを実演中心で講義します。社内研修の案件を募集しています。座学だけで終わらせず、「自分の仕事に使えるか」まで一緒に見ます。
       </p>
     </header>
 
@@ -54,7 +74,7 @@
     <section style="padding-top:8px;border:0;">
       <div class="sec-head" style="margin-bottom:14px;">
         <h2 style="font-size:1.35rem;margin:0;font-weight:800;">扱うテーマ</h2>
-        <p style="color:var(--text-dim);margin:8px 0 0;font-size:0.95rem;">ネットワーク／インフラ向けの実績をベースに、業種へ合わせて組み替えます。</p>
+        <p style="color:var(--text-dim);margin:8px 0 0;font-size:0.95rem;">基本の骨組みは共通。対象者の業種・役割に合わせて題材と注意点を組み替えます。</p>
       </div>
       <div class="theme-grid">
         <div class="theme-item">
@@ -63,18 +83,18 @@
         </div>
         <div class="theme-item">
           <strong>上手な指示の出し方</strong>
-          <span>ログ解析、設定ファイルのレビューを題材に練習</span>
+          <span>業種ごとの実務文書（ログ、契約書、記録、報告資料など）を題材に練習</span>
         </div>
         <div class="theme-item">
           <strong>社内文書を検索して答える</strong>
-          <span>手順書・構成情報を渡して答えてもらう流れ、運用での注意点</span>
+          <span>手順書・規程・資料を渡して答えてもらう流れ、運用での注意点</span>
         </div>
         <div class="theme-item">
           <strong>AIを使った開発の進め方</strong>
           <span>調べる → 計画 → 差分 → 人が承認する、という境界の置き方</span>
         </div>
         <div class="theme-item">
-          <strong>手順書・構成情報の整え方</strong>
+          <strong>社内資料の整え方</strong>
           <span>AIに渡す前提の文書の書き方、ツールの使い分け</span>
         </div>
         <div class="theme-item">
@@ -86,18 +106,46 @@
 
     <section style="padding-top:8px;border:0;">
       <div class="sec-head" style="margin-bottom:14px;">
-        <h2 style="font-size:1.35rem;margin:0;font-weight:800;">これまでの例</h2>
+        <h2 style="font-size:1.35rem;margin:0;font-weight:800;">対応してきた業種・職種</h2>
+        <p style="color:var(--text-dim);margin:8px 0 0;font-size:0.95rem;">同じ生成AIでも、守るべきことと効く使い方は職種ごとに違います。</p>
+      </div>
+      <div class="aud-grid">
+        <div class="aud" style="--c:#dc2626"><div class="ic">🏥</div><h3>医療向け</h3><p>記録・説明資料の下書きや情報整理に。個人情報の扱いを最優先で設計。</p><ul><li>要約・文書作成の時短</li><li>患者情報を入れない運用ルール</li></ul></div>
+        <div class="aud" style="--c:#7c3aed"><div class="ic">⚖️</div><h3>弁護士・法務向け</h3><p>調査・文書レビューの補助として。守秘義務と正確性の確認を前提に。</p><ul><li>契約書・資料の読み込み補助</li><li>ハルシネーション対策と裏取り</li></ul></div>
+        <div class="aud" style="--c:#2563eb"><div class="ic">💻</div><h3>エンジニア向け</h3><p>ネットワーク／インフラ／開発の現場で、AI活用の実践まで。</p><ul><li>ログ解析・コードレビュー</li><li>調べる→計画→差分→人が承認</li></ul></div>
+        <div class="aud" style="--c:#ea580c"><div class="ic">👔</div><h3>経営幹部向け</h3><p>判断のための全体像。投資対効果、リスク、導入の進め方を整理。</p><ul><li>できること／できないことの見極め</li><li>ガバナンスと社内展開の考え方</li></ul></div>
+      </div>
+    </section>
+
+    <section style="padding-top:8px;border:0;">
+      <div class="sec-head" style="margin-bottom:14px;">
+        <h2 style="font-size:1.35rem;margin:0;font-weight:800;">進め方と毎回のアンケート</h2>
+        <p style="color:var(--text-dim);margin:8px 0 0;font-size:0.95rem;">毎回アンケートを取り、結果を次回の内容に反映します。</p>
+      </div>
+      <div class="flow">
+        <div class="st"><div class="n">1</div><strong>事前ヒアリング</strong><span>業種・課題・レベルを確認</span></div>
+        <div class="st"><div class="n">2</div><strong>講義・実演</strong><span>自分の業務に近い題材で</span></div>
+        <div class="st"><div class="n">3</div><strong>アンケート</strong><span>毎回、理解度と要望を回収</span></div>
+        <div class="st"><div class="n">4</div><strong>次回へ反映</strong><span>内容・難易度を調整</span></div>
+      </div>
+      <div class="survey-box">
+        <strong>アンケートで確認していること</strong>
+        <div class="row"><span class="lab">理解度</span><div class="bar"><i style="width:80%"></i></div></div>
+        <div class="row"><span class="lab">業務での使えそう度</span><div class="bar"><i style="width:70%"></i></div></div>
+        <div class="row"><span class="lab">難易度・ペース</span><div class="bar"><i style="width:60%"></i></div></div>
+        <div class="row"><span class="lab">次回の要望</span><div class="bar"><i style="width:90%"></i></div></div>
+        <small>※ 図は確認項目のイメージです（実績値ではありません）。</small>
       </div>
       <div class="history-list">
         <div class="history-item">
           <div class="when">2026.09 – 現在</div>
           <h3>ネットワーク・インフラ向け生成AI研修（講師）</h3>
-          <p>90分 × 8回。ネットワーク設計・運用メンバー向けに、基礎から社内専用モデルまで実演中心で担当しています。</p>
+          <p>90分 × 8回。設計・運用メンバー向けに、基礎から社内専用モデルまで実演中心で担当しています。</p>
         </div>
       </div>
       <div class="theme-item" style="margin-bottom:32px;">
         <strong>こんな方むけ</strong>
-        <span>エンジニア、インフラ／運用、情シス、現場リーダー。「導入したいが、何から教えればよいか分からない」チーム向けです。</span>
+        <span>医療・法務・エンジニア・経営層など、「導入したいが、何から教えればよいか分からない」チーム向けです。</span>
       </div>
     </section>
 
@@ -136,7 +184,7 @@
             </div>
             <div class="form-field full">
               <label for="message">ご相談内容</label>
-              <textarea id="message" name="message" required placeholder="対象者、業種、扱ってほしいテーマ、夜間開催の可否"></textarea>
+              <textarea id="message" name="message" required placeholder="対象者、業種（医療・法務・エンジニア・幹部など）、扱ってほしいテーマ、夜間開催の可否"></textarea>
             </div>
           </div>
           <div class="form-actions">
@@ -151,7 +199,7 @@
 
   <footer>
     <div>© 2026 中野哲平</div>
-    <div class="meta">Last updated: 2026-11-12</div>
+    <div class="meta">Last updated: 2026-12-23</div>
   </footer>
   <script src="assets/nav.js"></script>
   <script src="assets/contact-form.js"></script>
